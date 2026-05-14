@@ -1,0 +1,456 @@
+Here's the complete, single-file HTML tool for the Photo Print Size Calculator:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online tool to calculate optimal photo print sizes based on image resolution and desired output dimensions. Perfect for photographers.">
+    <title>Photo Print Size Calculator | MiniAgents.app</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --primary-dark: #3a5a8a;
+            --text: #333;
+            --text-light: #666;
+            --bg: #f8f9fa;
+            --card-bg: #fff;
+            --border: #e0e0e0;
+            --success: #28a745;
+            --warning: #ffc107;
+            --error: #dc3545;
+        }
+        
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #5d8acd;
+                --primary-dark: #4a6fa5;
+                --text: #f0f0f0;
+                --text-light: #b0b0b0;
+                --bg: #1a1a1a;
+                --card-bg: #2d2d2d;
+                --border: #444;
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+        
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background-color: var(--card-bg);
+            color: var(--text);
+            font-size: 16px;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+        
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .results {
+            margin-top: 20px;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-weight: 500;
+        }
+        
+        .result-value {
+            text-align: right;
+        }
+        
+        .print-sizes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .print-size {
+            background-color: rgba(74, 111, 165, 0.1);
+            padding: 8px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .print-size:hover {
+            background-color: rgba(74, 111, 165, 0.2);
+        }
+        
+        .print-size.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+        
+        .quality-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .quality-excellent {
+            background-color: var(--success);
+        }
+        
+        .quality-good {
+            background-color: var(--warning);
+        }
+        
+        .quality-poor {
+            background-color: var(--error);
+        }
+        
+        .aspect-ratio {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .ad-container {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- ADSENSE_PLACEHOLDER -->
+    
+    <header>
+        <h1>Photo Print Size Calculator</h1>
+        <p class="subtitle">Calculate optimal print sizes for your photos based on resolution and desired output</p>
+    </header>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Image Details</h2>
+            <div class="form-group">
+                <label for="width">Image Width (pixels)</label>
+                <input type="number" id="width" placeholder="e.g. 6000" min="1">
+            </div>
+            <div class="form-group">
+                <label for="height">Image Height (pixels)</label>
+                <input type="number" id="height" placeholder="e.g. 4000" min="1">
+            </div>
+            <div class="form-group">
+                <label for="dpi">Desired Print Resolution (DPI)</label>
+                <select id="dpi">
+                    <option value="300">300 DPI (Excellent quality)</option>
+                    <option value="240">240 DPI (Very good quality)</option>
+                    <option value="180" selected>180 DPI (Good quality)</option>
+                    <option value="150">150 DPI (Acceptable quality)</option>
+                    <option value="120">120 DPI (Minimum for close viewing)</option>
+                    <option value="72">72 DPI (Poster/large format)</option>
+                </select>
+            </div>
+            <button id="calculate">Calculate Print Sizes</button>
+        </div>
+        
+        <div class="card">
+            <h2>Print Size Results</h2>
+            <div class="results" id="results">
+                <p>Enter your image details and click "Calculate" to see recommended print sizes.</p>
+            </div>
+            
+            <div class="aspect-ratio">
+                <h3>Aspect Ratio</h3>
+                <div class="result-item">
+                    <span class="result-label">Image Aspect Ratio:</span>
+                    <span class="result-value" id="aspect-ratio">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Common Formats:</span>
+                    <span class="result-value" id="common-formats">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h2>Standard Print Sizes</h2>
+        <p>Click any size below to see the required resolution:</p>
+        
+        <div class="print-sizes" id="standard-sizes">
+            <!-- Will be populated by JavaScript -->
+        </div>
+    </div>
+    
+    <footer>
+        Free tool by <a href="https://minigents.app" target="_blank">MiniAgents.app</a>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Standard print sizes in inches (width x height)
+            const standardSizes = [
+                { name: 'Wallet', width: 2.5, height: 3.5 },
+                { name: '3.5x5', width: 3.5, height: 5 },
+                { name: '4x6', width: 4, height: 6 },
+                { name: '5x7', width: 5, height: 7 },
+                { name: '8x10', width: 8, height: 10 },
+                { name: '8.5x11', width: 8.5, height: 11 },
+                { name: '11x14', width: 11, height: 14 },
+                { name: '12x18', width: 12, height: 18 },
+                { name: '16x20', width: 16, height: 20 },
+                { name: '18x24', width: 18, height: 24 },
+                { name: '20x30', width: 20, height: 30 },
+                { name: '24x36', width: 24, height: 36 }
+            ];
+            
+            // Initialize standard sizes
+            const standardSizesContainer = document.getElementById('standard-sizes');
+            standardSizes.forEach(size => {
+                const sizeElement = document.createElement('div');
+                sizeElement.className = 'print-size';
+                sizeElement.innerHTML = `${size.name}<br>${size.width}" × ${size.height}"`;
+                sizeElement.addEventListener('click', () => {
+                    document.querySelectorAll('.print-size').forEach(el => el.classList.remove('selected'));
+                    sizeElement.classList.add('selected');
+                    showRequiredResolution(size);
+                });
+                standardSizesContainer.appendChild(sizeElement);
+            });
+            
+            // Calculate button click handler
+            document.getElementById('calculate').addEventListener('click', calculatePrintSizes);
+            
+            // Also calculate when Enter is pressed in any input
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        calculatePrintSizes();
+                    }
+                });
+            });
+            
+            function calculatePrintSizes() {
+                const width = parseInt(document.getElementById('width').value);
+                const height = parseInt(document.getElementById('height').value);
+                const dpi = parseInt(document.getElementById('dpi').value);
+                
+                if (!width || !height || width <= 0 || height <= 0) {
+                    alert('Please enter valid image dimensions');
+                    return;
+                }
+                
+                // Calculate print sizes
+                const widthInches = (width / dpi).toFixed(1);
+                const heightInches = (height / dpi).toFixed(1);
+                
+                // Calculate megapixels
+                const megapixels = (width * height / 1000000).toFixed(1);
+                
+                // Calculate aspect ratio
+                const aspectRatio = simplifyAspectRatio(width, height);
+                const commonFormats = getCommonFormats(aspectRatio);
+                
+                // Display results
+                const resultsHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Optimal Print Size:</span>
+                        <span class="result-value">${widthInches}" × ${heightInches}"</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Image Resolution:</span>
+                        <span class="result-value">${width} × ${height} (${megapixels} MP)</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Print Quality:</span>
+                        <span class="result-value">
+                            <span class="quality-indicator quality-${getQualityClass(dpi)}"></span>
+                            ${getQualityText(dpi)}
+                        </span>
+                    </div>
+                `;
+                
+                document.getElementById('results').innerHTML = resultsHTML;
+                document.getElementById('aspect-ratio').textContent = aspectRatio;
+                document.getElementById('common-formats').textContent = commonFormats.join(', ');
+            }
+            
+            function showRequiredResolution(size) {
+                const width = parseInt(document.getElementById('width').value);
+                const height = parseInt(document.getElementById('height').value);
+                
+                if (!width || !height) return;
+                
+                // Calculate required DPI for this print size
+                const dpiWidth = Math.round(width / size.width);
+                const dpiHeight = Math.round(height / size.height);
+                const minDpi = Math.min(dpiWidth, dpiHeight);
+                
+                // Calculate if this would crop the image
+                const imageAspect = width / height;
+                const printAspect = size.width / size.height;
+                const needsCropping = Math.abs(imageAspect - printAspect) > 0.01;
+                
+                let message = `For ${size.width}" × ${size.height}":<br>`;
+                message += `Required DPI: ~${minDpi} (${getQualityText(minDpi)})<br>`;
+                
+                if (needsCropping) {
+                    message += `<span style="color: var(--error)">Note: This size would require cropping your image</span>`;
+                }
+                
+                document.getElementById('results').innerHTML = message;
+            }
+            
+            function simplifyAspectRatio(width, height) {
+                // Calculate greatest common divisor
+                const gcd = (a, b) => b ? gcd(b, a % b) : a;
+                const divisor = gcd(width, height);
+                
+                const ratioW = width / divisor;
+                const ratioH = height / divisor;
+                
+                // Simplify common ratios further
+                if (Math.abs(ratioW/ratioH - 3/2) < 0.01) return '3:2';
+                if (Math.abs(ratioW/ratioH - 4/3) < 0.01) return '4:3';
+                if (Math.abs(ratioW/ratioH - 16/9) < 0.01) return '16:9';
+                if (Math.abs(ratioW/ratioH - 1/1) < 0.01) return '1:1';
+                
+                return `${ratioW}:${ratioH}`;
+            }
+            
+            function getCommonFormats(aspectRatio) {
+                const commonFormats = [];
+                
+                if (aspectRatio === '3:2') {
+                    commonFormats.push('35mm film', 'DSLR standard');
+                } else if (aspectRatio === '4:3') {
+                    commonFormats.push('Micro Four Thirds', 'many compact cameras');
+                } else if (aspectRatio === '16:9') {
+                    commonFormats.push('HD video', 'widescreen');
+                } else if (aspectRatio === '1:1') {
+                    commonFormats.push('Square format', 'Instagram');
+                }
+                
+                return commonFormats.length ? commonFormats : ['Non-standard ratio'];
+            }
+            
+            function getQualityClass(dpi) {
+                if (dpi >= 240) return 'excellent';
+                if (dpi >= 180) return 'good';
+                return 'poor';
+            }
+            
+            function getQualityText(dpi) {
+                if (dpi >= 300) return 'Excellent (300+ DPI)';
+                if (dpi >= 240) return 'Very Good (240-299 DPI)';
+                if (dpi >= 180) return 'Good (180-239 DPI)';
+                if (dpi >= 150) return 'Acceptable (150-179 DPI)';
+                if (dpi >= 120) return 'Minimum (120-149 DPI)';
+                return 'Low Quality (Below 120 DPI)';
+            }
+        });
+    </script>
+</body>
+</html>
